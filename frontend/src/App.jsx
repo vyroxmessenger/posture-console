@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth'
 import Layout from './components/Layout'
@@ -18,7 +19,10 @@ function Protected({ children }) {
 }
 
 export default function App() {
-  const { user, loading } = useAuth()
+  const { user, loading, meta } = useAuth()
+  useEffect(() => {
+    if (meta?.product_name) document.title = `${meta.product_name} - ${meta.tagline || 'security console'}`
+  }, [meta])
   if (loading) return <div className="loading">Loading console...</div>
   return (
     <Routes>
