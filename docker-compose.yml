@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: posture
+      POSTGRES_PASSWORD: posture
+      POSTGRES_DB: posture
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U posture -d posture"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://posture:posture@db:5432/posture
+      SECRET_KEY: change-this-in-production
+      SEED_DEMO: "true"
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: ChangeMe123!
+      REPORTS_DIR: /data/reports
+    volumes:
+      - reports:/data/reports
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  reports:

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: posture-console
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
+      - key: ADMIN_EMAIL
+        value: admin@example.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: posture-db
+          property: connectionString
+      - key: REPORTS_DIR
+        value: /tmp/reports
+databases:
+  - name: posture-db
+    plan: free
