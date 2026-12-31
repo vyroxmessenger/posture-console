@@ -1,3 +1,5 @@
+import os
+
 from sqlalchemy.orm import Session
 
 from .audit import log as audit
@@ -11,18 +13,25 @@ DEMO_ACCOUNT_NAME = "Demo workspace (sample data)"
 
 def seed(db: Session):
     if db.query(User).count() == 0:
-        db.add_all(
-            [
-                User(email=settings.ADMIN_EMAIL, name="Admin", role="admin",
-                     password_hash=hash_password(settings.ADMIN_PASSWORD)),
-                User(email="analyst@example.com", name="Security analyst", role="analyst",
-                     password_hash=hash_password(settings.DEMO_PASSWORD)),
-                User(email="viewer@example.com", name="Read-only viewer", role="viewer",
-                     password_hash=hash_password(settings.DEMO_PASSWORD)),
-            ]
+        db.add(
+            User(email=settings.ADMIN_EMAIL, name="Admin", role="admin",
+                 password_hash=hash_password(settings.ADMIN_PASSWORD))
         )
-        db.commit()
-        audit(db, "system", "", "system.seed", target="users", detail="initial admin, analyst and viewer created")
+        audit(db, "system", "", "system.seed", target="users", detail="initial admin created")
+    if settings.DEMO_USERS and settings.DEMO_PASSWORD:
+        for email, name, role in (
+            ("analyst@example.com", "Security analyst", "analyst"),
+            ("viewer@example.com", "Read-only viewer", "viewer"),
+        ):
+            if not db.query(User).filter(User.email == email).first():
+                db.add(User(email=email, name=name, role=role,
+                            password_hash=hash_password(settings.DEMO_PASSWORD)))
+    if settings.PUBLIC_DEMO:
+        if not db.query(User).filter(User.email == settings.PUBLIC_DEMO_EMAIL).first():
+            # a public demo visitor: read-only, and only ever sees the sample workspace
+            db.add(User(email=settings.PUBLIC_DEMO_EMAIL, name="Demo visitor", role="viewer",
+                        password_hash=hash_password(os.urandom(24).hex())))
+    db.commit()
 
     if settings.SEED_DEMO:
         existing = db.query(AwsAccount).filter(AwsAccount.is_demo.is_(True)).first()

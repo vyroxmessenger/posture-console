@@ -14,15 +14,16 @@ docker compose up --build
 
 Open http://localhost:8000.
 
-Seeded logins (change them for any real deployment):
+The first admin account comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD` (default `admin@example.com` / `ChangeMe123!` for local runs only). Set both, plus `SECRET_KEY`, before exposing the app anywhere.
 
-| Email | Password | Role |
-| --- | --- | --- |
-| admin@example.com | ChangeMe123! | admin: everything |
-| analyst@example.com | Demo1234! | analyst: scan, triage, reports, no user admin |
-| viewer@example.com | Demo1234! | viewer: read only |
-
-Set `ADMIN_PASSWORD`, `SECRET_KEY` and `DEMO_PASSWORD` in the environment (or `.env`) before exposing it anywhere.
+| Variable | Purpose |
+| --- | --- |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | the first admin account, created on first start |
+| `SECRET_KEY` | signs JWT sessions and derives the key that encrypts stored AWS secrets |
+| `FERNET_KEY` | optional, encrypt stored AWS secrets with this key instead |
+| `SEED_DEMO` | seed the sample workspace (default `true`) |
+| `PUBLIC_DEMO` | expose a read-only "Open the demo workspace" sign-in (default `false`) |
+| `DEMO_USERS`, `DEMO_PASSWORD` | create analyst@example.com and viewer@example.com test accounts (default off) |
 
 ## What is real and what is sample
 

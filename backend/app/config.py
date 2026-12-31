@@ -10,7 +10,11 @@ class Settings:
     SEED_DEMO = os.getenv("SEED_DEMO", "true").strip().lower() in ("1", "true", "yes")
     ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@example.com")
     ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "ChangeMe123!")
-    DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "Demo1234!")
+    DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "")
+    DEMO_USERS = os.getenv("DEMO_USERS", "false").strip().lower() in ("1", "true", "yes")
+    # a public, read-only demo workspace login (viewer role, sample data only)
+    PUBLIC_DEMO = os.getenv("PUBLIC_DEMO", "false").strip().lower() in ("1", "true", "yes")
+    PUBLIC_DEMO_EMAIL = os.getenv("PUBLIC_DEMO_EMAIL", "demo@example.com")
     REPORTS_DIR = os.getenv("REPORTS_DIR", "/tmp/posture-reports")
     CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
     # used to encrypt stored AWS secret keys at rest

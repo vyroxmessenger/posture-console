@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../auth'
 
 export default function Login() {
-  const { login, meta } = useAuth()
+  const { login, demoLogin, meta } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -33,7 +33,12 @@ export default function Login() {
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
         {error ? <div className="error">{error}</div> : null}
         <button className="primary" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</button>
-        <div className="muted small center">Role-based access: admin, analyst and read-only viewer accounts are separate.</div>
+        {meta.public_demo ? (
+          <button type="button" className="ghost" disabled={busy} onClick={async () => { setBusy(true); try { await demoLogin() } catch (e) { setError(e.message) } finally { setBusy(false) } }}>
+            Open the demo workspace
+          </button>
+        ) : null}
+        <div className="muted small center">{meta.public_demo ? 'The demo workspace is read-only and shows sample findings only.' : 'Role-based access: admin, analyst and read-only viewer accounts are separate.'}</div>
       </form>
     </div>
   )

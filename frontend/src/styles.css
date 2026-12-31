@@ -180,3 +180,5 @@ nav { display: flex; flex-direction: column; gap: 2px; }
 .login-card button { margin-top: 16px; }
 .sparkline { display: block; }
 .empty { color: var(--muted); font-size: 13px; }
+
+.nowrap { white-space: nowrap; }

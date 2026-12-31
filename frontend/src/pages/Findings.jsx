@@ -88,7 +88,7 @@ export default function Findings() {
                 <td>{f.title}</td>
                 <td className="mono small">{f.resource_id.replace(/^arn:aws:[^:]*:[^:]*:[^:]*:/, '')}</td>
                 <td>{f.service}</td>
-                <td className="small">{f.region || 'global'}</td>
+                <td className="small nowrap">{f.region || 'global'}</td>
                 <td><StatusPill value={f.status} /></td>
                 <td className="small muted">{when(f.last_seen)}</td>
               </tr>

@@ -43,6 +43,25 @@ def meta():
         "tagline": PRODUCT_TAGLINE,
         "version": PRODUCT_VERSION,
         "checks": CHECKS,
+        "public_demo": settings.PUBLIC_DEMO,
+    }
+
+
+@router.post("/auth/demo-login")
+def demo_login(request: Request, db: Session = Depends(get_db)):
+    """Read-only sign-in to the public demo workspace. No credential is typed and
+    no password ever reaches the browser; the account is a viewer, so it cannot
+    scan, connect accounts or change anything."""
+    if not settings.PUBLIC_DEMO:
+        raise HTTPException(status_code=404, detail="The public demo is not enabled on this deployment")
+    user = db.query(User).filter(User.email == settings.PUBLIC_DEMO_EMAIL).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Demo account is not seeded")
+    audit(db, user.email, user.role, "auth.demo_login", target=user.email,
+          detail="public demo visitor", ip=client_ip(request))
+    return {
+        "token": create_token(user),
+        "user": {"id": user.id, "email": user.email, "name": user.name, "role": user.role},
     }
 
 
