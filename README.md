@@ -1,5 +1,7 @@
 # Cloud security posture console
 
+**Live demo:** https://posture-console.onrender.com - the "Open the demo workspace" button signs you in read-only to the sample data. Free instance: the first request after a quiet spell can take ~50 seconds to wake.
+
 A cloud security posture product: it scans an AWS account with read-only credentials, audits IAM, and gives you a dashboard, alerts, an audit log, role-based access and exportable posture reports.
 
 > The product name lives in exactly one place: `backend/app/branding.py` (`PRODUCT_NAME`). The API exposes it at `/api/meta`, and the console, page titles and generated reports all read it from there. Change that one string and everything follows.
